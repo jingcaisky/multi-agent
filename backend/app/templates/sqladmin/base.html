@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+  {% block head_meta %}
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  {% endblock %}
+  {% block head_css %}
+  <link rel="stylesheet" href="{{ url_for('admin:statics', path='css/tabler.min.css') }}">
+  <link rel="stylesheet" href="{{ url_for('admin:statics', path='css/tabler-icons.min.css') }}">
+  <link rel="stylesheet" href="{{ url_for('admin:statics', path='css/fontawesome-all.min.css') }}">
+  <link rel="stylesheet" href="{{ url_for('admin:statics', path='css/select2.min.css') }}">
+  <link rel="stylesheet" href="{{ url_for('admin:statics', path='css/flatpickr.min.css') }}">
+  <link rel="stylesheet" href="{{ url_for('admin:statics', path='css/main.css') }}">
+  {% endblock %}
+  {% if admin.favicon_url %}
+  <link rel="icon" href="{{ admin.favicon_url }}">
+  {% endif %}
+  <title>{{ admin.title }}</title>
+  {% block head %}
+  {% endblock %}
+  {% block head_tail %}
+  {% endblock %}
+</head>
+
+<body>
+  {% block body %}
+  <main>
+    {% block main %}
+    {% endblock %}
+  </main>
+  {% endblock %}
+  {% block tail_js %}
+  <script type="text/javascript" src="{{ url_for('admin:statics', path='js/jquery.min.js') }}"></script>
+  <script type="text/javascript" src="{{ url_for('admin:statics', path='js/tabler.min.js') }}"></script>
+  <script type="text/javascript" src="{{ url_for('admin:statics', path='js/select2.full.min.js') }}"></script>
+  <script type="text/javascript" src="{{ url_for('admin:statics', path='js/flatpickr.min.js') }}"></script>
+  <script type="text/javascript" src="{{ url_for('admin:statics', path='js/main.js') }}"></script>
+  {% endblock %}
+  {% block tail %}
+  {% endblock %}
+
+  <!-- SQLAdmin UI Text Translation Script -->
+  <script type="text/javascript">
+    document.addEventListener("DOMContentLoaded", function() {
+      // Extensive Translation Dictionary
+      const translations = {
+        // Buttons and UI Elements
+        "Export": "导出",
+        "Search": "搜索",
+        "Actions": "操作",
+        "prev": "上一页",
+        "next": "下一页",
+        "Show": "显示",
+        "Showing": "当前显示",
+        "to": "至",
+        "of": "共",
+        "items": "条数据",
+        "Page": "页",
+        "New": "新建",
+        "Delete": "删除",
+        "Edit": "编辑",
+        "Details": "详情",
+        "Save": "保存",
+        "Save and continue editing": "保存并继续编辑",
+        "Save and add another": "保存并新增下一个",
+        "Cancel": "取消",
+        "Sign in": "登录",
+        "Logout": "退出登录",
+        "Password": "密码",
+        "Username": "用户名 / 邮箱",
+        "Submit": "提交",
+        "Reset": "重置",
+        "Add Filter": "添加筛选",
+        "Add filter": "添加筛选",
+        "Remove filter": "删除筛选",
+        "Reset Filter": "重置筛选",
+        "Select Field": "选择字段",
+        "Value": "值",
+        "Clear": "清除",
+        "Apply": "应用",
+        "Go!": "开始",
+        "Are you sure you want to delete this item?": "您确定要删除此条目吗？",
+
+        // Filter Operators
+        "equals": "等于",
+        "not equals": "不等于",
+        "contains": "包含",
+        "starts with": "以...开始",
+        "ends with": "以...结束",
+        "greater than": "大于",
+        "less than": "小于",
+        "is null": "为空",
+        "is not null": "不为空",
+
+        // Select2 / Dropdown Options Translation
+        "No results found": "未找到结果",
+        "Searching...": "正在搜索...",
+        "No matches found": "未找到匹配项",
+        "Loading more results...": "加载更多结果...",
+
+        // Database Column Labels (Matches COLUMN_NAMES_ZH)
+        "id": "ID",
+        "email": "邮箱",
+        "full_name": "姓名",
+        "is_active": "激活状态",
+        "role": "角色",
+        "is_app_admin": "系统管理员",
+        "created_at": "创建时间",
+        "updated_at": "更新时间",
+        "name": "名称",
+        "description": "描述",
+        "title": "标题",
+        "status": "状态",
+        "type": "类型",
+        "user_id": "用户 ID",
+        "organization_id": "组织 ID",
+        "sync_source_id": "同步源 ID",
+        "price_id": "价格 ID",
+        "owner_user_id": "拥有者用户 ID",
+        "actor_user_id": "操作人用户 ID",
+        "invited_by_user_id": "邀请人用户 ID",
+        
+        // Enum values in dropdowns (Status, Mode, Scope, Role, CreditTransactionType)
+        "active": "激活",
+        "trialing": "试用中",
+        "past_due": "逾期",
+        "canceled": "已取消",
+        "unpaid": "未支付",
+        "incomplete": "未完成",
+        "incomplete_expired": "已过期",
+        "paused": "已暂停",
+        "pending": "待处理",
+        "accepted": "已接受",
+        "rejected": "已拒绝",
+        "expired": "已过期",
+        "revoked": "已撤销",
+        "running": "运行中",
+        "completed": "已完成",
+        "failed": "已失败",
+        "full": "全量同步",
+        "incremental": "增量同步",
+        "personal": "个人",
+        "org": "组织",
+        "app": "应用",
+        "owner": "所有者",
+        "admin": "管理员",
+        "member": "成员",
+        "viewer": "观察员",
+        "user": "普通用户",
+        
+        "grant_subscription": "订阅赠送",
+        "grant_trial": "试用赠送",
+        "purchase_topup": "充值购买",
+        "debit_agent": "智能体扣费",
+        "debit_rag_ingest": "RAG 导入扣费",
+        "refund": "退款",
+        "admin_adjustment": "管理员调整",
+        "expiration": "额度过期"
+      };
+
+      function translateDOM(node) {
+        if (!node) return;
+        if (node.nodeType === Node.TEXT_NODE) {
+          let text = node.nodeValue.trim();
+          if (translations[text]) {
+            node.nodeValue = node.nodeValue.replace(text, translations[text]);
+          } else {
+            let newText = node.nodeValue;
+            // 1. Handle "+ New User" or "+ New SyncLog" -> "+ 新建 用户" / "+ 新建 同步日志"
+            if (newText.includes("New ") && newText.includes("+")) {
+              newText = newText.replace(/New\s+/i, "新建 ");
+            }
+            // 2. Handle "New SyncLog" (page title / header)
+            if (newText.startsWith("New ")) {
+              const modelName = newText.replace(/^New\s+/i, "").trim();
+              newText = "新建 " + (translations[modelName] || modelName);
+            }
+            // 3. Handle "Edit SyncLog" (page title / header)
+            if (newText.startsWith("Edit ")) {
+              const modelName = newText.replace(/^Edit\s+/i, "").trim();
+              newText = "编辑 " + (translations[modelName] || modelName);
+            }
+            // 4. Handle "Showing 1 to 1 of 1 items"
+            if (newText.includes("Showing") && newText.includes("of")) {
+              newText = newText.replace("Showing", "当前显示")
+                               .replace("to", "至")
+                               .replace("of", "共")
+                               .replace("items", "条记录");
+            }
+            // 5. Handle pagination dropdown "Show 10 / Page" -> "每页显示 10 条"
+            if (newText.includes("Show") && newText.includes("Page")) {
+              newText = newText.replace("Show", "每页显示").replace("Page", "条");
+            }
+            if (newText !== node.nodeValue) {
+              node.nodeValue = newText;
+            }
+          }
+        } else if (node.nodeType === Node.ELEMENT_NODE) {
+          // Translate placeholder and input value
+          if (node.placeholder) {
+            let ph = node.placeholder.trim();
+            if (translations[ph]) {
+              node.placeholder = translations[ph];
+            } else if (ph.startsWith("Select ")) {
+              // 6. Handle select dropdown placeholder "Select organization_id" -> "选择 组织 ID"
+              const fieldName = ph.replace(/^Select\s+/i, "").trim();
+              node.placeholder = "选择 " + (translations[fieldName] || fieldName);
+            }
+          }
+          
+          if (node.tagName === "INPUT" && (node.type === "submit" || node.type === "button") && node.value && translations[node.value]) {
+            node.value = translations[node.value];
+          }
+          if (node.tagName === "BUTTON" && node.innerText && translations[node.innerText.trim()]) {
+             node.innerText = translations[node.innerText.trim()];
+          }
+          
+          // 7. Translate Select2 rendered selection / option text
+          if (node.classList && (node.classList.contains("select2-selection__rendered") || node.classList.contains("select2-results__option"))) {
+            let optText = node.innerText.trim();
+            if (translations[optText]) {
+              node.innerText = translations[optText];
+            }
+          }
+          
+          node.childNodes.forEach(translateDOM);
+        }
+      }
+
+      // Initial run
+      translateDOM(document.body);
+
+      // Listen for dynamic content modifications (like search results, pagination, Select2 injection, etc.)
+      const observer = new MutationObserver(function(mutations) {
+        mutations.forEach(function(mutation) {
+          mutation.addedNodes.forEach(translateDOM);
+        });
+      });
+      observer.observe(document.body, { childList: true, subtree: true });
+    });
+  </script>
+</body>
+
+</html>
